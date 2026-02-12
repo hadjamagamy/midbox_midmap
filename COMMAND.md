@@ -55,6 +55,21 @@ https://www.postgresql.org/download/windows/
 ensuite faire : services.msc
 et psql -U postgres
 
+# Installer shadcn ui 
+
+npx shadcn@latest init
+
+npx shadcn@latest add dialog
+npx shadcn@latest add input
+npx shadcn@latest add label
+npx shadcn@latest add textarea
+
+# Installer sonner
+npm install sonner
+
+
+
+
 
 
 ## Lancement du serveur de développement

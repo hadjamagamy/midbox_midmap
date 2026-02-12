@@ -4,13 +4,11 @@ import { Link, usePage } from "@inertiajs/react";
 
 export default function Header() {
   const { url } = usePage();
-
   const navigation = [
     { name: "Accueil", href: "/", icon: null },
     { name: "MidMap", href: "/midmap", icon: MapPin },
     // { name: "Devenir livreur", href: "/devenir-livreur", icon: Truck },
   ];
-
   const isActive = (path) => {
     if (path === "/") return url === "/";
     return url.startsWith(path);
@@ -40,37 +38,30 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-6">
             {navigation.map((item, index) => {
               const Icon = item.icon;
-              const active = isActive(item.href);
-              const isMidMap = item.href === "/midmap";
+              const active = isActive(item.href);       // vrai si le lien est actif
+              const isMidMap = item.href === "/midmap"; // règle spéciale pour MidMap
+
+              // Détermine la couleur du texte et de l'icône
+              const textColor = active
+                ? "text-primary-1"
+                : isMidMap
+                  ? "text-primary-2"
+                  : "text-muted-foreground hover:text-primary";
 
               return (
                 <Link
                   key={index}
                   to={item.href}
-                  className="flex flex-col items-center gap-1 text-sm font-medium relative"
+                  className={`flex items-center gap-1 text-sm font-medium transition-colors ${textColor}`}
                 >
-                  <div
-                    className={`flex items-center gap-1 ${isMidMap && active
-                        ? "text-primary-2"
-                        : active
-                          ? "text-primary"
-                          : "text-muted-foreground hover:text-primary"
-                      }`}
-                  >
-                    {Icon && (
-                      <Icon
-                        className={`w-4 h-4 ${isMidMap && active ? "text-primary-2" : ""
-                          }`}
-                      />
-                    )}
-                    {item.name}
-                  </div>
+                  {Icon && <Icon className={`w-4 h-4 ${textColor}`} />}
+                  {item.name}
 
-                  {/* Soulignement animé */}
-                  {active && isMidMap && (
+                  {/* Soulignement animé uniquement pour le menu actif */}
+                  {active && (
                     <motion.div
                       layoutId="underline"
-                      className="h-0.5 w-full bg-primary-2 rounded"
+                      className="h-0.5 w-full bg-primary-1 rounded"
                       transition={{ type: "spring", stiffness: 500, damping: 30 }}
                     />
                   )}
@@ -78,6 +69,7 @@ export default function Header() {
               );
             })}
           </nav>
+
 
           {/* Contact & CTA */}
           <div className="flex items-center gap-3">
