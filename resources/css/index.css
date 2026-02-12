@@ -112,6 +112,10 @@ All colors MUST be HSL.
     background-color: rgba(242, 96, 12, 0.1);
   }
 
+  .bg-primary-2\/90 {
+    background-color: rgba(40, 138, 92, 0.1);
+  }
+
   .bg-primary-2\/10 {
     background-color: rgba(40, 138, 92, 0.1);
   }
